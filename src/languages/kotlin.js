@@ -124,7 +124,7 @@ export default function(hljs) {
   };
   const KOTLIN_NESTED_COMMENT = hljs.COMMENT(
     '/\\*', '\\*/',
-    { contains: [ hljs.C_BLOCK_COMMENT_MODE ] }
+    { contains: [ 'self' ] }
   );
   const KOTLIN_PAREN_TYPE = { variants: [
     {
@@ -155,10 +155,10 @@ export default function(hljs) {
         '/\\*\\*',
         '\\*/',
         {
-          relevance: 0,
           contains: [
+            KOTLIN_NESTED_COMMENT,
             {
-              className: 'doctag',
+              scope: 'doctag',
               begin: '@[A-Za-z]+'
             }
           ]
@@ -171,26 +171,22 @@ export default function(hljs) {
       ANNOTATION_USE_SITE,
       ANNOTATION,
       {
-        className: 'function',
         beginKeywords: 'fun',
         end: '[(]|$',
         returnBegin: true,
         excludeEnd: true,
         keywords: KEYWORDS,
-        relevance: 5,
         contains: [
           {
             begin: hljs.UNDERSCORE_IDENT_RE + '\\s*\\(',
             returnBegin: true,
-            relevance: 0,
-            contains: [ hljs.UNDERSCORE_TITLE_MODE ]
+            contains: [ hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.function" }) ]
           },
           {
             className: 'type',
             begin: /</,
             end: />/,
             keywords: 'reified',
-            relevance: 0
           },
           {
             className: 'params',
@@ -198,7 +194,6 @@ export default function(hljs) {
             end: /\)/,
             endsParent: true,
             keywords: KEYWORDS,
-            relevance: 0,
             contains: [
               {
                 begin: /:/,
@@ -209,7 +204,6 @@ export default function(hljs) {
                   hljs.C_LINE_COMMENT_MODE,
                   KOTLIN_NESTED_COMMENT
                 ],
-                relevance: 0
               },
               hljs.C_LINE_COMMENT_MODE,
               KOTLIN_NESTED_COMMENT,
@@ -244,7 +238,6 @@ export default function(hljs) {
             end: />/,
             excludeBegin: true,
             excludeEnd: true,
-            relevance: 0
           },
           {
             className: 'type',
